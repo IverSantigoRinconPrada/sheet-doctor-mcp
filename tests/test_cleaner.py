@@ -22,25 +22,25 @@ def test_name_title_case(dirty_df):
 def test_mixed_dates_become_iso(dirty_df):
     cleaned, report = clean_dataframe(dirty_df, key_columns=["id"])
     dates = list(cleaned["fecha_registro"])
-    assert "2024-01-31" in dates      # 31/01/2024  (%d/%m/%Y)
-    assert "2024-02-01" in dates      # already ISO
-    assert "2024-02-15" in dates      # 02/15/2024  (%m/%d/%Y) and 15-02-2024
-    assert "2024-02-20" in dates      # February 20, 2024
+    assert "2026-01-31" in dates      # 31/01/2026  (%d/%m/%Y)
+    assert "2026-02-01" in dates      # already ISO
+    assert "2026-02-15" in dates      # 02/15/2026  (%m/%d/%Y) and 15-02-2026
+    assert "2026-02-20" in dates      # February 20, 2026
     # Normalized: every row except the already-ISO one(s), counted pre-dedup.
     assert report["dates_normalized"] >= 4
     assert report["invalid_dates"] == 0
 
 
 def test_parse_date_value_cascade():
-    assert str(parse_date_value("31/01/2024")) == "2024-01-31"
-    assert str(parse_date_value("01/31/2024")) == "2024-01-31"
-    assert str(parse_date_value("2024/02/21")) == "2024-02-21"
-    assert str(parse_date_value("21.02.2024")) == "2024-02-21"
-    assert str(parse_date_value("February 20, 2024")) == "2024-02-20"
+    assert str(parse_date_value("31/01/2026")) == "2026-01-31"
+    assert str(parse_date_value("01/31/2026")) == "2026-01-31"
+    assert str(parse_date_value("2026/02/21")) == "2026-02-21"
+    assert str(parse_date_value("21.02.2026")) == "2026-02-21"
+    assert str(parse_date_value("February 20, 2026")) == "2026-02-20"
     assert parse_date_value("not a date") is None
     assert parse_date_value("") is None
-    series, counts = normalize_date_series(__import__("pandas").Series(["2024-01-01", "garbage"]))
-    assert list(series) == ["2024-01-01", ""]
+    series, counts = normalize_date_series(__import__("pandas").Series(["2026-01-01", "garbage"]))
+    assert list(series) == ["2026-01-01", ""]
     assert counts == {"dates_normalized": 0, "invalid_dates": 1}
 
 
@@ -93,4 +93,4 @@ def test_clean_file_csv_roundtrip(tmp_path, dirty_df):
     assert report["invalid_emails"] == 2
     import pandas as pd
     reread = pd.read_csv(dst, dtype=str, keep_default_na=False)
-    assert list(reread["fecha_registro"])[0] == "2024-01-31"
+    assert list(reread["fecha_registro"])[0] == "2026-01-31"

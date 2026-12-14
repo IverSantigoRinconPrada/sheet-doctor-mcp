@@ -14,7 +14,7 @@ row — and returns an auditable JSON report of exactly what changed.
 | Capability | Detail |
 |---|---|
 | Deterministic cleaning | Snake-case columns, collapsed whitespace, title-cased names, numeric coercion (`$1,200` → `1200`) |
-| ISO date normalization | Format cascade (`31/01/2024`, `01/31/2024`, `2024/02/21`, `February 20, 2024`, …) → `YYYY-MM-DD` |
+| ISO date normalization | Format cascade (`31/01/2026`, `01/31/2026`, `2026/02/21`, `February 20, 2026`, …) → `YYYY-MM-DD` |
 | E-mail validation | Regex validation; valid addresses lower-cased, invalid ones blanked and counted |
 | Strict text lengths | Char-length and UTF-8 **byte-length** constraints with truncation counters |
 | De-duplication | By key columns or exact rows, first occurrence wins |

@@ -33,7 +33,7 @@ def test_consolidate_folder_cross_file_dedup(dirty_folder):
 def test_consolidate_mixed_csv_and_xlsx(tmp_path, dirty_df):
     dirty_df.to_csv(tmp_path / "a.csv", index=False)
     pd.DataFrame([{"ID": 9, "Nombre": "zoe lima", "Correo": "zoe@example.com",
-                   "Fecha Registro": "2024-03-01", "Pais": "Brasil"}]) \
+                   "Fecha Registro": "2026-03-01", "Pais": "Brasil"}]) \
         .to_excel(tmp_path / "b.xlsx", index=False)
     report = consolidate_folder(tmp_path, tmp_path / "out.xlsx", key_columns=["id"])
     assert report["files_processed"] == 2
@@ -52,14 +52,14 @@ def test_join_dataframes_relational():
 def test_mcp_tools_registry_and_clean_records():
     assert set(TOOLS) == {"clean_file", "consolidate_folder", "validate_file", "clean_records"}
     result = clean_records_tool([
-        {"id": " 1 ", "nombre": "  ana   paz ", "correo": " ANA@Example.com ", "fecha": "31/01/2024"},
-        {"id": "1", "nombre": "Ana Paz", "correo": "ana@example.com", "fecha": "2024-01-31"},
-        {"id": "2", "nombre": "luis", "correo": "broken@@x.com", "fecha": "2024-02-01"},
+        {"id": " 1 ", "nombre": "  ana   paz ", "correo": " ANA@Example.com ", "fecha": "31/01/2026"},
+        {"id": "1", "nombre": "Ana Paz", "correo": "ana@example.com", "fecha": "2026-01-31"},
+        {"id": "2", "nombre": "luis", "correo": "broken@@x.com", "fecha": "2026-02-01"},
     ], key_columns=["id"])
     assert result["report"]["rows_out"] == 2
     assert result["report"]["invalid_emails"] == 1
     assert result["records"][0]["nombre"] == "Ana Paz"
-    assert result["records"][0]["fecha"] == "2024-01-31"
+    assert result["records"][0]["fecha"] == "2026-01-31"
 
 
 def test_mcp_validate_file_tool(tmp_path, dirty_df):

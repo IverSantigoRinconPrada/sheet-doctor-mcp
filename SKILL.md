@@ -39,7 +39,7 @@ tool, get back the audit counters, and report those numbers.
 - Column names: snake_case, accent- and space-free.
 - Text: whitespace collapsed; name-like columns title-cased.
 - Dates: deterministic format cascade → ISO `YYYY-MM-DD`
-  (`31/01/2024`, `01/31/2024`, `2024/02/21`, `February 20, 2024`, … all parse).
+  (`31/01/2026`, `01/31/2026`, `2026/02/21`, `February 20, 2026`, … all parse).
 - E-mails: lower-cased, space-free; invalid ones are blanked and counted.
 - Text length: truncated at `--max-length` chars (default 255), optional UTF-8
   byte cap via `max_text_bytes`.
