@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheet-doctor-mcp"
+version = "0.1.0"
+description = "Deterministic multi-file Excel/CSV cleaner, validator and consolidator — CLI + FastMCP server + Agent Skill for token-free spreadsheet QA automation."
+readme = "README.md"
+license = "MIT"
+authors = [
+  { name = "Iver Santiago Rincon Prada" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+  "fastmcp>=2.0",
+]
+keywords = ["mcp", "fastmcp", "excel", "csv", "data-cleaning", "data-quality", "pandas", "agent-skill"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+sheet-doctor = "sheet_doctor.cli:main"
+sheet-doctor-mcp = "sheet_doctor.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
