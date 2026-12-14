@@ -1,6 +1,6 @@
 # sheet-doctor-mcp
 
-<!-- mcp-name: io.github.iversantigorinconprada/sheet-doctor-mcp -->
+<!-- mcp-name: io.github.IverSantigoRinconPrada/sheet-doctor-mcp -->
 
 > Deterministic multi-file Excel/CSV cleaner, validator and consolidator — CLI + FastMCP server + Agent Skill for token-free spreadsheet QA automation.
 

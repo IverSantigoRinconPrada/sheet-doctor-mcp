@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.iversantigorinconprada/sheet-doctor-mcp",
+  "name": "io.github.IverSantigoRinconPrada/sheet-doctor-mcp",
   "title": "Sheet Doctor",
   "description": "Deterministic Excel/CSV cleaning, validation and consolidation via pandas for AI agents.",
   "version": "0.1.0",
