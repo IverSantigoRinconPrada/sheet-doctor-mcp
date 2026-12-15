@@ -6,6 +6,7 @@ No LLM ever reads the rows; the JSON report quantifies exactly what changed.
 
 from __future__ import annotations
 
+import io
 import re
 import unicodedata
 from datetime import date, datetime
@@ -249,14 +250,56 @@ def clean_dataframe(
     return out, report
 
 
+CSV_DELIMITER_CANDIDATES = (",", ";", "\t", "|")
+
+
+def _decode_csv_bytes(raw: bytes) -> str:
+    """Decode CSV bytes as utf-8-sig (BOM-tolerant), falling back to latin-1."""
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
+def _detect_delimiter(text: str) -> str:
+    """Pick the most frequent candidate delimiter in the first non-empty line."""
+    for line in text.splitlines():
+        if line.strip():
+            return max(CSV_DELIMITER_CANDIDATES, key=lambda d: line.count(d))
+    return ","
+
+
 def read_table(path: str | Path) -> pd.DataFrame:
-    """Read one .csv/.xlsx file preserving raw values for the cleaner."""
+    """Read one .csv/.xlsx file preserving raw values for the cleaner.
+
+    CSVs are decoded utf-8-sig first (handling BOM), then latin-1 on
+    ``UnicodeDecodeError``, and the delimiter is detected from the first
+    line among comma/semicolon/tab/pipe. Empty or header-only files
+    return an empty DataFrame instead of raising ``EmptyDataError``.
+    """
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix == ".csv":
-        return pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        raw = path.read_bytes()
+        if not raw.strip():
+            return pd.DataFrame()
+        text = _decode_csv_bytes(raw)
+        if not text.strip():
+            return pd.DataFrame()
+        try:
+            return pd.read_csv(
+                io.StringIO(text),
+                dtype=str,
+                keep_default_na=False,
+                sep=_detect_delimiter(text),
+            )
+        except pd.errors.EmptyDataError:
+            return pd.DataFrame()
     if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(path, engine="openpyxl")
+        try:
+            return pd.read_excel(path, engine="openpyxl")
+        except pd.errors.EmptyDataError:
+            return pd.DataFrame()
     raise ValueError(f"Unsupported file type: {path.suffix} (expected .csv/.xlsx)")
 
 

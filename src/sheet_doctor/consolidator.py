@@ -40,7 +40,10 @@ def join_dataframes(
     left.columns = [normalize_column_name(c) for c in left.columns]
     right.columns = [normalize_column_name(c) for c in right.columns]
     if key not in left.columns or key not in right.columns:
-        raise KeyError(f"Key column '{key}' must exist in both tables")
+        raise KeyError(
+            f"Key column '{key}' must exist in both tables; "
+            f"left columns: {list(left.columns)}, right columns: {list(right.columns)}"
+        )
     return pd.merge(left, right, on=key, how=how, sort=False, suffixes=("", "_right"))
 
 
