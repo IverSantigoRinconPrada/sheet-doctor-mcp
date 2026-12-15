@@ -344,7 +344,7 @@ def write_excel_report(df: pd.DataFrame, reports, output_path: str | Path) -> Pa
         for idx in range(1, ws.max_column + 1):
             letter = get_column_letter(idx)
             width = 12
-            for row in ws.iter_rows(min_row=1, max_col=idx, max_row=min(ws.max_row, 100)):
+            for row in ws.iter_rows(min_row=1, min_col=idx, max_col=idx, max_row=min(ws.max_row, 100)):
                 val = row[0].value
                 if val is not None:
                     width = max(width, min(50, len(str(val)) + 2))
