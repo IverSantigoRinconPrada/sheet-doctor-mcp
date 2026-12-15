@@ -9,7 +9,7 @@ spaces, duplicate rows, the same customer in three files. `sheet-doctor-mcp`
 cleans all of that with **deterministic pandas rules** — no LLM reads a single
 row — and returns an auditable JSON report of exactly what changed.
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![MCP](https://img.shields.io/badge/MCP-FastMCP-orange)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![MCP](https://img.shields.io/badge/MCP-FastMCP-orange) [![CI](https://github.com/IverSantigoRinconPrada/sheet-doctor-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/IverSantigoRinconPrada/sheet-doctor-mcp/actions/workflows/ci.yml)
 
 ## What it does
 
@@ -143,7 +143,7 @@ sheet-doctor-mcp/
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest -q      # full offline suite (21 tests, no network)
+python -m pytest -q      # full offline suite (61 tests, no network)
 ```
 
 Architecture note: cleaning is fully deterministic and rule-based. The same
