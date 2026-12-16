@@ -143,7 +143,7 @@ sheet-doctor-mcp/
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest -q      # full offline suite (61 tests, no network)
+python -m pytest -q      # full offline suite (62 tests, no network)
 ```
 
 Architecture note: cleaning is fully deterministic and rule-based. The same
